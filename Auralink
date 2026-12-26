@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraLink</title>
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.10);
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --glass-highlight: rgba(255, 255, 255, 0.45);
+      --text-main: #f8fafc;
+      --text-sub: rgba(241, 245, 249, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background: #070b14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated liquid blobs */
+    .blob {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(65px);
+      opacity: 0.75;
+      z-index: 0;
+      animation: floatBlob 10s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, #38bdf8, #2563eb);
+      top: -60px;
+      left: -50px;
+    }
+
+    .blob-2 {
+      width: 310px;
+      height: 310px;
+      background: radial-gradient(circle, #c084fc, #ec4899);
+      bottom: -80px;
+      right: -60px;
+      animation-delay: -3s;
+    }
+
+    .blob-3 {
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, #2dd4bf, #0284c7);
+      top: 55%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      animation-delay: -6s;
+    }
+
+    @keyframes floatBlob {
+      0% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        transform: translate(22px, -18px) scale(1.08);
+      }
+      100% {
+        transform: translate(-18px, 20px) scale(0.96);
+      }
+    }
+
+    /* Liquid Glass Card */
+    .liquid-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 30px 24px;
+      border-radius: 28px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.16),
+        rgba(255, 255, 255, 0.05)
+      );
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px var(--glass-highlight);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd, #f5d0fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.42);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    input::placeholder {
+      color: rgba(226, 232, 240, 0.55);
+    }
+
+    input:focus {
+      border-color: rgba(125, 211, 252, 0.85);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 18px;
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.72),
+        rgba(168, 85, 247, 0.72)
+      );
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow:
+        0 10px 24px rgba(59, 130, 246, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    #status {
+      margin-top: 16px;
+      min-height: 22px;
+      font-size: 14px;
+      color: #e0f2fe;
+      word-break: break-word;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: rgba(226, 232, 240, 0.62);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <main class="liquid-card">
+    <div class="badge">Liquid UI</div>
+    <h1>AuraLink</h1>
+    <p class="subtitle">Drop a video or audio link to preview</p>
+
+    <div class="input-wrap">
+      <input id="urlInput" type="url" placeholder="https://example.com/video" />
+    </div>
+
+    <button type="button" onclick="inspectLink()">Inspect Link</button>
+    <div id="status"></div>
+
+    <p class="footer-note">
+      Glassmorphism UI preview on GitHub Pages. Real media extraction still needs a backend server.
+    </p>
+  </main>
+
+  <script>
+    function inspectLink() {
+      const input = document.getElementById("urlInput");
+      const status = document.getElementById("status");
+      const raw = input.value.trim();
+
+      if (!raw) {
+        status.style.color = "#fecdd3";
+        status.textContent = "Please paste a link first.";
+        return;
+      }
+
+      try {
+        const parsed = new URL(raw);
+        status.style.color = "#bae6fd";
+        status.textContent = "Ready: " + parsed.hostname;
+      } catch {
+        status.style.color = "#fecdd3";
+        status.textContent = "That does not look like a valid URL.";
+      }
+    }
+  </script>
+</body>
+</html>
